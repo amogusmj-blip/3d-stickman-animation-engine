@@ -22,3 +22,10 @@ This repository works with **Codex**, **OpenCode**, **Antigravity**, **Claude Co
 - Preview + contact sheet: `node $engine/production/render-production.cjs "$episode/scene/plan.json" "$episode/renders/preview.mp4" --preview --audio "$episode/mix.wav"`
 - Final render + cache prune: `node $engine/production/render-production.cjs "$episode/scene/plan.json" "$episode/renders/final.mp4" --audio "$episode/mix.wav" --prune-cache`
 - Unit tests: `node --test $engine/production/*.test.* $engine/styx/*.test.*`
+
+## Windows PowerShell Shell Hygiene
+- Prepend User-level PATH entries in PowerShell sessions when `node`, `ffmpeg`, `ffprobe`, or `python` are not resolved by default:
+  ```powershell
+  $env:PATH = [Environment]::GetEnvironmentVariable("Path", "User") + ";" + $env:PATH
+  ```
+- Write non-trivial Python scripts (audio analysis, Foley synthesis, Poly Haven downloads) to scratch `.py` files instead of inline `python -c` strings to avoid Windows PowerShell 5.1 quoting errors.
